@@ -1,0 +1,33 @@
+flowchart LR
+    C["«ator» Cliente"]
+    G["«ator» Gerente do cinema"]
+    P["«ator» Funcionário da portaria"]
+    A["«ator» Funcionário da alimentação"]
+    subgraph VR["VR Cine - simulação"]
+        U1(["UC-01 Consultar filmes e sessões"])
+        U2(["UC-02 Selecionar assentos e preferências VR"])
+        U3(["UC-03 Preparar a compra"])
+        U4(["UC-04 Simular pagamento e emitir códigos"])
+        U5(["UC-05 Simular cadastro"])
+        U6(["UC-06 Simular login"])
+        U7(["UC-07 Simular recuperação de senha"])
+        U8(["UC-08 Consultar pedidos e ingressos"])
+        U9(["UC-09 Simular cancelamento e estorno"])
+        U10(["UC-10 Avaliar a experiência"])
+        U11(["UC-11 Simular gerência do cinema"])
+        U12(["UC-12 Validar ingresso na portaria"])
+        U13(["UC-13 Registrar retirada de alimentos"])
+    end
+    C --- U1
+    C --- U2
+    C --- U3
+    C --- U4
+    C --- U5
+    C --- U6
+    C --- U7
+    C --- U8
+    C --- U9
+    C --- U10
+    G --- U11
+    P --- U12
+    A --- U13

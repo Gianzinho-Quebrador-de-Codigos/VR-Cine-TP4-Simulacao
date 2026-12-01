@@ -11,7 +11,7 @@ sequenceDiagram
     u->>p: OnPostConfirmarEntrada()
     p->>p: OnPostConsultarIngresso(): repetir a consulta
     p->>i: RegistrarEntrada(SessaoId) [se encontrado]
-    alt [emitido, sessão correta e não utilizado]
+    alt [emitido, não usado, sessão correta e não cancelada]
     i-->>p: true, Utilizado = true
     p-->>u: Confirmar entrada individual
     else [inválido ou outra sessão]
