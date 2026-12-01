@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant u as Cliente
+    participant p as CinemaModel
+    participant d as DadosSimulacao
+    participant g as Pagamento
+    u->>p: Simular compra: OnPost()
+    p->>d: CriarIngresso(sessao, assento, tipo, necessidades)
+    d-->>p: Ingresso emitido com código individual
+    p->>g: new Pagamento(..., status = 1, ...)
+    p->>d: Pedidos.Add(pedido)
+    p-->>u: RedirectToPage("/Pedido"): mostrar total e códigos
+    Note over u,g: Atalho didático: CriarIngresso já define status 1, não há etapa real de autorização financeira.

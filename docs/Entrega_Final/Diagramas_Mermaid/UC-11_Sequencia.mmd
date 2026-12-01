@@ -1,0 +1,11 @@
+sequenceDiagram
+    participant u as Gerente
+    participant p as GerenciaModel
+    participant o as Filme/Cinema/Sessao
+    u->>p: Enviar um dos formulários
+    alt [filme, cinema ou sessão]
+    p->>p: OnPostFilme(), OnPostCinema() ou OnPostSessao()
+    p->>o: new Filme(...), new Cinema(...) ou new Sessao(...)
+    end
+    p-->>u: Mensagem com os dados, objeto não é guardado
+    Note over u,o: No formulário de filme, título e duração são verificados. Não há edição nem validação de conflitos.

@@ -1,0 +1,6 @@
+sequenceDiagram
+    participant u as Cliente
+    participant p as ContaModel
+    u->>p: Informar Email, OnPostRecuperar()
+    p->>p: Definir Mensagem de recuperação simulada
+    p-->>u: Mostrar instrução fictícia, e-mail não enviado

@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant u as Funcionário alimentos
+    participant p as AtendimentoModel
+    participant d as DadosSimulacao
+    participant o as Pedido
+    u->>p: OnPostConsultarPedido(): número e cinema
+    p->>d: BuscarPedido(NumeroPedido)
+    d-->>p: Pedido ou null
+    p->>o: ConsultarRetirada() [cinema correto]
+    p-->>u: Mostrar produtos e situação, sem registrar entrega
+    u->>p: OnPostRetirar()
+    p->>p: OnPostConsultarPedido(): repetir a consulta
+    p->>o: RetirarAlimentos(CinemaId)
+    alt [confirmado, com alimentos e sem retirada anterior]
+    o-->>p: true, AlimentosRetirados = true
+    p-->>u: Confirmar retirada integral
+    else [pedido indisponível ou já retirado]
+    o-->>p: false, não alterar retirada
+    p-->>u: Manter aviso da consulta
+    end

@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant u as Cliente
+    participant p as CinemaModel
+    participant c as Cupom
+    participant o as Pedido
+    u->>p: Informar ingressos, pipocas, combos e cupom
+    p->>c: EstaValido() [se houver código]
+    c-->>p: Resultado, código inválido interrompe a compra
+    p->>o: new Pedido(...), adicionar ingressos e alimentos
+    p->>o: CalcularTotal(percentual)
+    o-->>p: ValorDesconto e ValorTotal atualizados
+    Note over u,o: Um pedido usa apenas uma sessão e um cinema nesta simulação. Cada unidade de alimento entra na lista.

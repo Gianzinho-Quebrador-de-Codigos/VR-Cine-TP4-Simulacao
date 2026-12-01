@@ -1,0 +1,6 @@
+sequenceDiagram
+    participant u as Cliente
+    participant p as ContaModel
+    u->>p: Informar Email, OnPostLogin()
+    p->>p: Definir Mensagem de acesso simulado
+    p-->>u: Mostrar mensagem, navegação permanece livre

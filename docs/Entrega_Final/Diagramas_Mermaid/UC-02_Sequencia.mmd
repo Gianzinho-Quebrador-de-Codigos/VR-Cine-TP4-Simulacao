@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant u as Cliente
+    participant p as CinemaModel
+    participant d as DadosSimulacao
+    u->>p: Enviar Lugares, Tipo e Necessidades
+    p->>p: OnPost(): validar seleção
+    loop [para cada assento escolhido]
+    p->>d: AssentoDisponivel(sessao, assento)
+    d-->>p: true ou false
+    end
+    Note over u,d: Se algum assento for inválido, retorna Page() com mensagem e não cria o pedido.
+    p-->>u: Seleção aceita no fluxo da compra ou aviso para corrigir

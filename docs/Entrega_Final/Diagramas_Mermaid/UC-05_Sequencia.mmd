@@ -1,0 +1,6 @@
+sequenceDiagram
+    participant u as Cliente
+    participant p as ContaModel
+    u->>p: Informar Nome e Email, OnPostCadastro()
+    p->>p: Definir Mensagem de simulação
+    p-->>u: Mostrar mensagem, nenhuma conta criada

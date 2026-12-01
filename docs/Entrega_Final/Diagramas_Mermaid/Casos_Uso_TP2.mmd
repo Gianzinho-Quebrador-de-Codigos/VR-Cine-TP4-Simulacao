@@ -1,0 +1,33 @@
+flowchart LR
+    C["«ator» Cliente"]
+    G["«ator» Gerente do cinema"]
+    P["«sistema externo» Pagamento"]
+    E["«sistema externo» E-mail"]
+    subgraph VR["VR Cine - escopo requerido no TP2"]
+        U1(["UC-01 Consultar filmes e sessões"])
+        U2(["UC-02 Selecionar assentos e ajustes VR"])
+        U3(["UC-03 Organizar pedido"])
+        U4(["UC-04 Pagar e receber ingresso"])
+        U5(["UC-05 Criar conta"])
+        U6(["UC-06 Fazer login"])
+        U7(["UC-07 Recuperar senha"])
+        U8(["UC-08 Consultar histórico"])
+        U9(["UC-09 Cancelar e pedir reembolso"])
+        U10(["UC-10 Avaliar experiência"])
+        U11(["UC-11 Gerenciar programação"])
+    end
+    C --- U1
+    C --- U2
+    C --- U3
+    C --- U4
+    C --- U5
+    C --- U6
+    C --- U7
+    C --- U8
+    C --- U9
+    C --- U10
+    G --- U11
+    P --- U4
+    P --- U9
+    E --- U4
+    E --- U7

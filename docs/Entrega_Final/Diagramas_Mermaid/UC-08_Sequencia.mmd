@@ -1,0 +1,8 @@
+sequenceDiagram
+    participant u as Cliente
+    participant p as PedidoModel / Razor
+    participant d as DadosSimulacao
+    u->>p: Abrir página Pedido: OnGet()
+    p->>d: Ler Pedidos na página .cshtml
+    d-->>p: Pedidos, ingressos e alimentos em memória
+    p-->>u: Exibir Utilizado, retirada, total e códigos

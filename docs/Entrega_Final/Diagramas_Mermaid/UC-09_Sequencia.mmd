@@ -1,0 +1,15 @@
+sequenceDiagram
+    participant u as Cliente
+    participant p as PedidoModel
+    participant d as DadosSimulacao
+    participant o as Pedido
+    participant g as Pagamento
+    u->>p: OnPostCancelar(id)
+    p->>d: BuscarPedido(id)
+    d-->>p: Pedido ou null
+    p->>p: Conferir pedido existente com Status = 2
+    p->>o: Cancelar() [se elegível na simulação]
+    o->>o: Status = 3, cada Ingresso.Status = 2
+    o->>g: SimularEstorno() [se houver pagamento]
+    g-->>o: StatusEstorno = 2, ValorEstornado = Valor
+    p-->>u: Exibir cancelamento e estorno simulado

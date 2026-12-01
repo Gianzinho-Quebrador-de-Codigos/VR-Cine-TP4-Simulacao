@@ -1,0 +1,99 @@
+classDiagram
+direction TB
+class Usuario {
+    -int id
+    -string nome
+    -string email
+    -string senhaHash
+    -int perfil
+}
+class Cinema {
+    -int id
+    -string nome
+    -string endereco
+}
+class Sala {
+    -int id
+    -string nome
+    -bool ativa
+}
+class Filme {
+    -int id
+    -string titulo
+    -string sinopse
+    -int duracaoMinutos
+}
+class Sessao {
+    -int id
+    -DateTime inicio
+    -DateTime fim
+    -double precoInteira
+    -double precoMeia
+    -bool cancelada
+}
+class Assento {
+    -int id
+    -string codigo
+    -bool ativo
+}
+class Pedido {
+    -int id
+    -DateTime dataCriacao
+    -int status
+    -double valorDesconto
+    -double valorTotal
+    -bool alimentosRetirados
+}
+class Ingresso {
+    -int id
+    -int tipo
+    -double preco
+    -int status
+    -string codigoQR
+    -DateTime? dataEmissao
+    -string necessidadesVR
+    -bool utilizado
+}
+class ProdutoAlimenticio {
+    -int id
+    -string nome
+    -string descricao
+    -double preco
+    -bool disponivel
+}
+class Pagamento {
+    -int id
+    -int metodo
+    -double valor
+    -DateTime dataSolicitacao
+    -int status
+    -string referenciaExterna
+    -int statusEstorno
+    -double valorEstornado
+}
+class Cupom {
+    -int id
+    -string codigo
+    -double percentualDesconto
+    -DateTime validade
+    -bool ativo
+}
+class Avaliacao {
+    -int id
+    -int notaFilme
+    -int notaConforto
+    -string comentario
+    -DateTime dataAvaliacao
+}
+Cinema "1" -- "0..*" Sala : possui
+Sala "1" -- "0..*" Assento : contém
+Sala "1" -- "0..*" Sessao : recebe
+Filme "1" -- "0..*" Sessao : é exibido em
+Cinema "1" -- "0..*" Pedido : atende
+Pedido "1" -- "0..*" Ingresso : inclui
+Sessao "1" -- "0..*" Ingresso : possui ingressos
+Assento "1" -- "0..*" Ingresso : é reservado por
+Cinema "1" -- "0..*" ProdutoAlimenticio : oferece
+Pedido "1" -- "0..*" ProdutoAlimenticio : contém unidades
+Pedido "1" -- "0..1" Pagamento : tem pagamento
+Sessao "1" -- "0..*" Avaliacao : recebe avaliação

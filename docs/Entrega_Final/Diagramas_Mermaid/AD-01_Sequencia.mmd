@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant u as Funcionário portaria
+    participant p as AtendimentoModel
+    participant d as DadosSimulacao
+    participant i as Ingresso
+    u->>p: OnPostConsultarIngresso(): informar sessão e código
+    p->>d: BuscarIngresso(Codigo)
+    d-->>p: Ingresso ou null
+    p->>i: ConsultarEntrada(SessaoId) [se encontrado]
+    p-->>u: Informar validade, outra sessão, uso ou cancelamento
+    u->>p: OnPostConfirmarEntrada()
+    p->>p: OnPostConsultarIngresso(): repetir a consulta
+    p->>i: RegistrarEntrada(SessaoId) [se encontrado]
+    alt [emitido, sessão correta e não utilizado]
+    i-->>p: true, Utilizado = true
+    p-->>u: Confirmar entrada individual
+    else [inválido ou outra sessão]
+    i-->>p: false, não alterar Utilizado
+    p-->>u: Manter o aviso da consulta
+    end

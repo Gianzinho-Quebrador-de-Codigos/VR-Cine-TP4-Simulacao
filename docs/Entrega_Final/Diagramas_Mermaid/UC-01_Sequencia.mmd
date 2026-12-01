@@ -1,0 +1,10 @@
+sequenceDiagram
+    participant u as Cliente
+    participant p as CinemaModel
+    participant d as DadosSimulacao
+    participant s as Sessao
+    u->>p: OnGet(sessaoId)
+    p->>p: CarregarSessao()
+    p->>d: Ler Sessoes
+    p->>s: EstaEncerrada()
+    p-->>u: Exibir catálogo e sessão escolhida

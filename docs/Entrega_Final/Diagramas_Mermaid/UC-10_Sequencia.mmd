@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant u as Cliente
+    participant p as PedidoModel
+    participant s as Sessao
+    participant a as Avaliacao
+    u->>p: OnPostAvaliar(sessaoId, notas, comentario)
+    p->>p: Localizar sessão em pedido confirmado
+    p->>a: new Avaliacao(...)
+    p->>s: EstaEncerrada()
+    p->>a: NotasValidas() [se sessão encerrada]
+    p->>p: Se válido: DadosSimulacao.Avaliacoes.Add(avaliacao)
+    p-->>u: Confirmação ou mensagem para corrigir/aguardar
